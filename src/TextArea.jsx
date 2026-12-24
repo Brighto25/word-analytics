@@ -6,6 +6,7 @@ export default function TextArea() {
 
   const [warningText, setWarningText] = useState("");
 
+  //basic validation
   const handleChange = (e) => {
     let newText = e.target.value;
     if (newText.includes("<script>")) {
@@ -14,8 +15,7 @@ export default function TextArea() {
     } else if (newText.includes("@")) {
       setWarningText("No @ symbols allowed.");
       newText = newText.replace("@", "");
-    }
-    else{
+    } else {
       setWarningText("");
     }
     setText(newText);
@@ -29,7 +29,7 @@ export default function TextArea() {
         placeholder="Enter your text"
         spellCheck="true"
       />
-      <Warning warningText={warningText} /> 
+      <Warning warningText={warningText} />
     </div>
   );
 }
